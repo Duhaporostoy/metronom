@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DH641</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0a0a;
+    color: #f0f0f0;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    padding: 2rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #1e1e1e;
+  }
+
+  .logo {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #f0f0f0;
+    text-decoration: none;
+  }
+
+  nav {
+    display: flex;
+    gap: 2rem;
+  }
+
+  nav a {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #555;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: #f0f0f0; }
+
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 2.5rem;
+    max-width: 900px;
+  }
+
+  .tagline {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    text-transform: uppercase;
+    margin-bottom: 3rem;
+    color: #f0f0f0;
+  }
+
+  .tagline span {
+    color: #333;
+  }
+
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    border: 1px solid #1e1e1e;
+    margin-top: 1rem;
+  }
+
+  .project-card {
+    padding: 1.75rem;
+    border-right: 1px solid #1e1e1e;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card:last-child { border-right: none; }
+
+  .project-card:hover { background: #111; }
+
+  .project-card:hover .arrow { transform: translate(3px, -3px); }
+
+  .project-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #444;
+  }
+
+  .project-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #f0f0f0;
+  }
+
+  .project-desc {
+    font-size: 0.75rem;
+    color: #444;
+    margin-top: 0.25rem;
+    letter-spacing: 0.05em;
+  }
+
+  .arrow {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    font-size: 1rem;
+    color: #333;
+    transition: transform 0.2s;
+  }
+
+  .project-card.available .project-label { color: #f0f0f0; }
+  .project-card.available .arrow { color: #f0f0f0; }
+
+  .soon {
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #2a2a2a;
+    border: 1px solid #2a2a2a;
+    padding: 2px 6px;
+    display: inline-block;
+    margin-top: 0.5rem;
+    width: fit-content;
+  }
+
+  footer {
+    padding: 1.5rem 2.5rem;
+    border-top: 1px solid #1e1e1e;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #2a2a2a;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 1.5rem; }
+    main { padding: 3rem 1.5rem; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; }
+    .projects { grid-template-columns: 1fr; }
+    .project-card { border-right: none; border-bottom: 1px solid #1e1e1e; }
+    .project-card:last-child { border-bottom: none; }
+    nav { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="/" class="logo">DH641</a>
+  <nav>
+    <a href="/metronom.html">Инструменты</a>
+    <a href="#projects">Проекты</a>
+  </nav>
+</header>
+
+<main>
+  <h1 class="tagline">
+    Влог.<br>
+    Магазин.<br>
+    <span>Всё остальное.</span>
+  </h1>
+
+  <div class="projects" id="projects">
+
+    <a href="/metronom.html" class="project-card available">
+      <span class="project-label">Инструмент 001</span>
+      <span class="project-name">Метроном</span>
+      <span class="project-desc">Ритм. Темп. Звук.</span>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a href="#" class="project-card">
+      <span class="project-label">Раздел 002</span>
+      <span class="project-name">Влог</span>
+      <span class="project-desc">Записи. Фото. Мысли.</span>
+      <span class="soon">Скоро</span>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a href="#" class="project-card">
+      <span class="project-label">Раздел 003</span>
+      <span class="project-name">Видео</span>
+      <span class="project-desc">Архив. Проекты.</span>
+      <span class="soon">Скоро</span>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a href="#" class="project-card">
+      <span class="project-label">Раздел 004</span>
+      <span class="project-name">Магазин</span>
+      <span class="project-desc">Мерч. Предметы.</span>
+      <span class="soon">Скоро</span>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a href="#" class="project-card">
+      <span class="project-label">Раздел 005</span>
+      <span class="project-name">Игры</span>
+      <span class="project-desc">Мини-игры. Эксперименты.</span>
+      <span class="soon">Скоро</span>
+      <span class="arrow">↗</span>
+    </a>
+
+  </div>
+</main>
+
+<footer>
+  <span>DH641 — 2026</span>
+  <span>dh641.ru</span>
+</footer>
+
+</body>
+</html>

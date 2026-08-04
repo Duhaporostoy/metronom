@@ -1,0 +1,51 @@
+const { app, BrowserWindow, Menu, globalShortcut } = require('electron');
+const path = require('path');
+
+let win;
+
+function createWindow() {
+  win = new BrowserWindow({
+    width: 1000,
+    height: 700,
+    minWidth: 600,
+    minHeight: 500,
+    title: 'Метроном — DH641',
+    backgroundColor: '#0a0a0a',
+    icon: path.join(__dirname, 'icon.png'),
+    webPreferences: {
+      nodeIntegration: false,
+      contextIsolation: true,
+    },
+    show: false,
+  });
+
+  win.loadFile(path.join(__dirname, '..', 'metronom.html'));
+  win.once('ready-to-show', () => win.show());
+  Menu.setApplicationMenu(null);
+
+  globalShortcut.register('Space', () => {
+    win.webContents.executeJavaScript('togglePlay && togglePlay()').catch(()=>{});
+  });
+  globalShortcut.register('Right', () => {
+    win.webContents.executeJavaScript('goNext && goNext()').catch(()=>{});
+  });
+  globalShortcut.register('T', () => {
+    win.webContents.executeJavaScript(
+      'document.getElementById("btn-tap") && document.getElementById("btn-tap").click()'
+    ).catch(()=>{});
+  });
+
+  win.on('closed', () => { win = null; });
+}
+
+app.whenReady().then(() => {
+  createWindow();
+  app.on('activate', () => {
+    if (BrowserWindow.getAllWindows().length === 0) createWindow();
+  });
+});
+
+app.on('window-all-closed', () => {
+  globalShortcut.unregisterAll();
+  if (process.platform !== 'darwin') app.quit();
+});
